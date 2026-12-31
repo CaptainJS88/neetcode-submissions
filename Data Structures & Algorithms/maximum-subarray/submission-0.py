@@ -1,0 +1,18 @@
+class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+        curr_sum = 0
+        max_sum = -float('inf')
+        left = 0
+
+        for right in range(left, len(nums)):
+            curr_sum += nums[right]
+            if curr_sum > max_sum:
+                max_sum = curr_sum
+
+            if curr_sum < 0:
+                left += 1
+                curr_sum = 0
+
+        
+        return max_sum
+        
